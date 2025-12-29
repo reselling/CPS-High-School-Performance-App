@@ -1,0 +1,62 @@
+---
+title: "Data Memo"
+subtitle: |
+  | Final Project 
+  | Data Visualization (STAT 302)
+author: "Mario Barraza"
+pagetitle: "Data Memo Mario Barraza"
+date: today
+
+format:
+  html:
+    toc: true
+    toc-location: left
+    embed-resources: true
+    link-external-newwindow: true
+    fig-dpi: 300
+
+execute:
+  warning: false
+
+from: markdown+emoji 
+reference-location: margin
+citation-location: margin
+---
+
+## Data source
+
+**My data is from the City of Chicago. It is a School Report from SY2425\
+\
+City of Chicago. *Chicago Public Schools - School Progress Reports SY2425*. City of Chicago Data Portal, 2024,** <https://data.cityofchicago.org/Education/Chicago-Public-Schools-School-Progress-Reports-SY2/twrw-chuq/about_data>
+
+**City of Chicago. *Boundaries - Neighborhoods***. **City of Chicago Data Portal, 2025,** <https://data.cityofchicago.org/Facilities-Geographic-Boundaries/Boundaries-Neighborhoods/bbvz-uum9>
+
+## Why this data
+
+The reason for your choice of data. Is it interesting to you? Challenging? Is this part of a larger research project? State any questions of interest that might be motivating your choice of data. Include any other motivations or background that you believe to be relevant.
+
+In general, we are asking you to tell us what sorts of questions you are trying to answer or what story you are trying to convey. Maybe you are just exploring a topic that is interesting to you and you are prospecting for a story to tell and that is okay too.
+
+**I chose this data as it is from my hometown. I hope to use it to solve some of my own questions regarding the city and its current public school performance.**
+
+**I Am looking to filter the CPS Reports by Neighborhood and then region. To see if a school's location impact its performance.**
+
+Visualization plan
+
+Share your plan for visualizing the data. Are you going with a presentation and static graphics, presentation with a mix animated and static graphics, or will you attempt to build an app/dashboard?
+
+This is just an initial plan and you don't have to stick to it.
+
+**An interactive app with a bar chart and density map**
+
+## Initial data issues
+
+Have you been able to download the data and read it into R? If not, where are you getting stuck?
+
+**Yes I have I used tidyverse with the CSV read functionality.**
+
+Have you been able to examine the data a little? If yes, have you spotted any potential issues like difficult data wrangling or data quality issues such as a significant amount of missing data?
+
+**One area that may be difficult is finding how to organize blocks and connect it to location tabs.**
+
+## 

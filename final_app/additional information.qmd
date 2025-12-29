@@ -1,0 +1,54 @@
+---
+title: "Final Project: Additional Information"
+author: "Mario Barraza"
+date: "2025-12-11"
+format:
+  html:
+    theme: cosmo
+    toc: true
+    self-contained: true
+---
+
+## Overview
+
+This document provides the design rationale and core insights for the **Chicago School Performance App**. The app allows users to explore educational inequities by visualizing the relationship between neighborhood geography and high school performance metrics.
+
+------------------------------------------------------------------------
+
+## Visualization 1: Interactive Chicago Map
+
+### Core Concept & Insight
+
+The choropleth map visualizes school performance per Chicago neighborhood.
+
+-   **Key Insight:** There is a distinct "performance corridor" along the North Side lakefront where schools consistently show higher metrics. In contrast, the West and South sides show significantly more fragmentation, with high-performing schools often existing as isolated islands amidst lower-performing areas. This could be due to the types of schools in the CPS system. Selective enrollment schools are test only schools that are difficult to get acceptance to. It is possible that these schools are skewing the map.
+-   **Limitation Addressed:** There is a fair amount of grey areas within the map, not all neighborhoods have schools that fall under the CPS network. Unfortunately not all schools participated in the report or simply had scores that did not make sense. I had to drop 0 values for SAT scores and exclude schools that from metric mapping if they had NA values.
+
+### Rationale for App Design
+
+-   **Widget Choice (`selectInput`):** A dropdown menu was chosen for the "Metric to Map" control because the dataset contains over 10 distinct continuous variables (SAT scores, Attendance, etc.). A dropdown keeps the UI clean while giving the user access to the full breadth of the data without crowding the sidebar.
+-   **Interactivity:** Plotly tooltips were used to reveal specific neighborhood names and exact values on hover, allowing users to verify the neighborhood they're exploring and its makeup (school count, exact score on the metric).
+
+------------------------------------------------------------------------
+
+## Visualization 2: Regional Comparison Bar Chart
+
+### Core Concept & Insight
+
+The grouped bar chart communicates the **distribution of qualitative ratings** (e.g., Safety, School Culture) across the four primary city regions (North, South, West, Central).
+
+-   **Key Insight:** Unfortunately I found no patterns through this visualization. As a resident I am aware of the disparities accross neighborhoods and was expeting ratings like School Safety to follow the pattern we found in our previous visualization (North and Central schools to be safer than South and West schools).
+-   **Limitation Addressed:** Many schools did not participate in the surveys (many NA/Not Yet Organized ratings). Another limitation is that not all regions have equal counts of schools, some normalization could've helped with this.
+
+### Rationale for App Design
+
+-   **Widget Choice (`radioButtons`):** Radio buttons were selected for the "Category to Compare" control because we are working with a small, fixed set of categorical variables (Safety, Culture, Leadership). Unlike the map, there are less options and it makes it easy for users to see all available options at a glance and quickly compare different qualitative aspects of the school environment.
+-   **Ranking:** A color palette (Red: Negative -\> Brighter Colors) was used for the rating levels (e.g., "Weak" to "Strong") as well as set ranking for easy analysis by users.
+
+------------------------------------------------------------------------
+
+## General Design Choices
+
+-   **Layout:** A sidebar layout as opposed to card or fluid layout was utilized to separate the control layer from the data layer. Allowing us to set a specific sidebar width to ensure information is legible. Then giving users the option to hide this information to allow for more real estate for visualizations.
+-   **Conditional Inputs:** Due to the two distinct visualizations, it was necessary to make the info reveal on a conditional basis. This included key insights, helper text and of course, user variable selection conditional to visualization type
+-   **Citations:** Data sources were placed in the card footer to maximize screen real estate so the user focuses on the findings first.
